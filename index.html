@@ -55,7 +55,7 @@
 
     <!-- Chat Container -->
     <main id="chat-container" class="flex-1 overflow-y-auto p-4 space-y-3 scroll-smooth">
-        <!-- Pesan akan muncul di sini secara dinamis -->
+        <!-- Pesan akan muncul di sini -->
     </main>
 
     <!-- Input Area -->
@@ -70,21 +70,22 @@
         </form>
     </footer>
 
-    <!-- Firebase SDK (Modular v10) -->
+    <!-- Firebase SDK & Script -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // ==========================================
-        // CONFIG FIREBASE (Ganti dengan punyamu!)
+        // CONFIG FIREBASE PUNYA LU (UDAH DIMASUKIN)
         // ==========================================
         const firebaseConfig = {
-            apiKey: "GANTI_DENGAN_API_KEY_KAMU",
-            authDomain: "GANTI_DENGAN_AUTH_DOMAIN_KAMU.firebaseapp.com",
-            projectId: "GANTI_DENGAN_PROJECT_ID_KAMU",
-            storageBucket: "GANTI_DENGAN_STORAGE_BUCKET_KAMU",
-            messagingSenderId: "GANTI_DENGAN_MESSAGING_SENDER_ID_KAMU",
-            appId: "GANTI_DENGAN_APP_ID_KAMU"
+            apiKey: "AIzaSyCbaUNEK2Z5mxcy57OfQ4OaqmGOvYUD8z0",
+            authDomain: "helo-431db.firebaseapp.com",
+            projectId: "helo-431db",
+            storageBucket: "helo-431db.firebasestorage.app",
+            messagingSenderId: "1065393325416",
+            appId: "1:1065393325416:web:e3ab9d88e7a7240516c2dd",
+            measurementId: "G-Q1BGBHXD88"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -137,7 +138,7 @@
                 input.value = '';
             } catch (error) {
                 console.error("Gagal kirim pesan: ", error);
-                alert("Gagal mengirim pesan. Pastikan konfigurasi Firebase benar.");
+                alert("Gagal mengirim pesan! Udah aktifin Firestore Database dalam Test Mode belum di web Firebasenya?");
             }
         };
 
