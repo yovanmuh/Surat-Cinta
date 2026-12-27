@@ -3,179 +3,350 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Private Chat ❤️</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Surat untuk Permaisuri Yovan</title>
+    <!-- Font Elegan ala Kerajaan -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #3b0a21 0%, #11030a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cormorant Garamond', serif;
+            color: #2b1d0e;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Efek partikel love & emas melayang di background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-item {
+            position: absolute;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Efek Ledakan Love */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 24px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: explode 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            user-select: none;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.3) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Tampilan Awal (Segel Kerajaan) */
+        .cover {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255, 248, 231, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 50px 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            max-width: 420px;
+            width: 100%;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .cover.hide {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+            display: none;
+        }
+
+        .crown {
+            font-size: 52px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.65));
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .cover h1 {
+            font-family: 'Cinzel', serif;
+            color: #e6c27a;
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .cover p {
+            color: #f3e5ab;
+            font-size: 19px;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .open-btn, .love-btn {
+            background: linear-gradient(135deg, #a61c3c 0%, #630c20 100%);
+            color: #f3e5ab;
+            border: 2px solid #d4af37;
+            padding: 14px 32px;
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .open-btn:hover, .love-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.7);
+            background: linear-gradient(135deg, #c9244a 0%, #7d112a 100%);
+        }
+
+        /* Tampilan Kertas Surat */
+        .letter-container {
+            position: relative;
+            z-index: 2;
+            max-width: 550px;
+            width: 100%;
+            background: #fdf5e6;
+            background-image: radial-gradient(#e8d5b5 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 40px 32px;
+            border-radius: 12px;
+            border: 3px double #b8860b;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(184, 134, 11, 0.15);
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s ease;
+            text-align: center;
+        }
+
+        .letter-container.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-header {
+            font-family: 'Cinzel', serif;
+            font-size: 23px;
+            color: #7a1c28;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.5);
+            padding-bottom: 15px;
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+        }
+
+        .letter-body {
+            font-size: 21px;
+            line-height: 1.85;
+            color: #3b2614;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .letter-body p {
+            margin-bottom: 14px;
+        }
+
+        .signature {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            color: #7a1c28;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(184, 134, 11, 0.5);
+        }
+
+        .signature span {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: #3b2614;
+            margin-top: 5px;
+        }
+
+        .love-btn {
+            margin-top: 22px;
+            padding: 10px 24px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .letter-container {
+                padding: 32px 20px;
+            }
+            .letter-header {
+                font-size: 19px;
+            }
+            .letter-body {
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
+<body>
 
-    <!-- Header -->
-    <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 p-4 flex items-center justify-between shadow-sm sticky top-0 z-20">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-rose-500 flex items-center justify-center text-xl font-bold shadow-md">
-                ❤️
-            </div>
-            <div>
-                <h1 class="font-bold text-base leading-tight">Our Safe Space</h1>
-                <p class="text-xs text-emerald-400 flex items-center gap-1 mt-0.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Room: 1228
-                </p>
-            </div>
-        </div>
-        <div class="flex items-center gap-2">
-            <div id="user-badge" class="text-xs bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300 font-medium">
-                Tamu
-            </div>
-            <button onclick="resetIdentity()" title="Ganti Nama" class="text-xs bg-rose-500/20 text-rose-400 border border-rose-500/30 px-2.5 py-1.5 rounded-full hover:bg-rose-500/30 transition">
-                Ganti Nama
-            </button>
-        </div>
-    </header>
+    <div class="particles" id="particles"></div>
 
-    <!-- Modal Setup Nama Saja (Room otomatis 1228) -->
-    <div id="setup-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl w-full max-w-sm shadow-2xl">
-            <h2 class="text-xl font-bold mb-1 text-center">Masuk Chat Room 💬</h2>
-            <p class="text-xs text-slate-400 text-center mb-6">Masukkan nama panggilan kamu ya.</p>
-            
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Nama Kamu:</label>
-                    <input type="text" id="input-name" placeholder="Contoh: Sayang / Kamu" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-pink-500 transition">
-                </div>
-                <button onclick="saveIdentity()" class="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold py-2.5 rounded-xl shadow-lg shadow-pink-500/20 hover:opacity-95 transition">
-                    Mulai Chattan ❤️
-                </button>
-            </div>
-        </div>
+    <!-- Halaman Sampul -->
+    <div class="cover" id="cover">
+        <div class="crown">👑❤️</div>
+        <h1>Titah Istimewa</h1>
+        <p>Untuk Yang Mulia Permaisuri Yovan</p>
+        <button class="open-btn" onclick="openLetter(event)">Buka Segel Surat</button>
     </div>
 
-    <!-- Chat Container -->
-    <main id="chat-container" class="flex-1 max-w-4xl w-full mx-auto p-4 space-y-3 overflow-y-auto mb-20">
-        <!-- Pesan akan muncul di sini -->
-    </main>
+    <!-- Isi Surat -->
+    <div class="letter-container" id="letter">
+        <div class="letter-header">
+            👑 Untuk Permaisuri Yovan 👑
+        </div>
+        <div class="letter-body">
+            <p>Duhai Permaisuri di singgasana hatiku,</p>
+            <p>
+                Kanda tidak peduli sejauh apa jarak memisahkan kita,<br>
+                tak ada satu pun yang bisa meruntuhkan rasaku kepadamu.
+            </p>
+            <p>
+                Aku mencintai dan menyayangimu bukan sebagai raja di takhta,<br>
+                tapi sebagai jiwa yang selalu ingin pulang ke rumahnya,<br>
+                yaitu dirimu.
+            </p>
+        </div>
+        <div class="signature">
+            Salam Rindu & Setia,
+            <span>Dari Kanda yang selalu menyayangimu ❤️</span>
+        </div>
+        <button class="love-btn" onclick="triggerLoveBurst(event)">Pencet Buat Ledakan Love 💖</button>
+    </div>
 
-    <!-- Input Area -->
-    <footer class="bg-slate-900/90 backdrop-blur-md border-t border-slate-800 p-3 fixed bottom-0 left-0 right-0 z-20">
-        <form id="chat-form" onsubmit="sendMessage(event)" class="flex items-center gap-2 max-w-4xl mx-auto">
-            <input type="text" id="message-input" placeholder="Ketik pesan romantis..." autocomplete="off" class="flex-1 bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-pink-500 transition">
-            <button type="submit" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white p-3 rounded-2xl hover:opacity-95 transition shadow-md shadow-pink-500/20 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
-                    <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
-                </svg>
-            </button>
-        </form>
-    </footer>
+    <script>
+        const loveEmojis = ['❤️', '💖', '💕', '💗', '💓', '💞', '💘', '👑'];
 
-    <!-- Firebase SDK & Script -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        // Fungsi Ledakan Love
+        function triggerLoveBurst(event) {
+            const originX = event ? event.clientX : window.innerWidth / 2;
+            const originY = event ? event.clientY : window.innerHeight / 2;
+            const count = 45; // Jumlah love yang meledak
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyCbaUNEK2Z5mxcy57OfQ4OaqmGOvYUD8z0",
-            authDomain: "helo-431db.firebaseapp.com",
-            projectId: "helo-431db",
-            storageBucket: "helo-431db.firebasestorage.app",
-            messagingSenderId: "1065393325416",
-            appId: "1:1065393325416:web:e3ab9d88e7a7240516c2dd",
-            measurementId: "G-Q1BGBHXD88"
-        };
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('burst-heart');
+                heart.innerText = loveEmojis[Math.floor(Math.random() * loveEmojis.length)];
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+                // Posisi awal ledakan
+                heart.style.left = `${originX}px`;
+                heart.style.top = `${originY}px`;
 
-        // Room dikunci permanen ke kode 1228
-        let roomCode = "1228";
-        let myName = localStorage.getItem('chat_name') || '';
+                // Arah dan jarak ledakan acak ke segala penjuru
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 260 + 80;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                const rot = (Math.random() - 0.5) * 360;
 
-        window.onload = function() {
-            if (myName) {
-                document.getElementById('setup-modal').classList.add('hidden');
-                document.getElementById('user-badge').innerText = myName;
-                listenMessages();
-            } else {
-                document.getElementById('setup-modal').classList.remove('hidden');
+                heart.style.setProperty('--tx', `${tx}px`);
+                heart.style.setProperty('--ty', `${ty}px`);
+                heart.style.setProperty('--rot', `${rot}deg`);
+                heart.style.fontSize = `${Math.random() * 22 + 16}px`;
+
+                document.body.appendChild(heart);
+
+                // Hapus elemen setelah animasi selesai agar web tetap ringan
+                setTimeout(() => {
+                    heart.remove();
+                }, 1450);
             }
-        };
-
-        window.saveIdentity = function() {
-            const nameInput = document.getElementById('input-name').value.trim();
-
-            if (!nameInput) {
-                alert('Nama kamu wajib diisi ya!');
-                return;
-            }
-
-            localStorage.setItem('chat_name', nameInput);
-            myName = nameInput;
-
-            document.getElementById('setup-modal').classList.add('hidden');
-            document.getElementById('user-badge').innerText = myName;
-            location.reload();
-        };
-
-        window.resetIdentity = function() {
-            localStorage.removeItem('chat_name');
-            location.reload();
-        };
-
-        window.sendMessage = async function(e) {
-            e.preventDefault();
-            const input = document.getElementById('message-input');
-            const text = input.value.trim();
-
-            if (!text) return;
-
-            try {
-                await addDoc(collection(db, "rooms", roomCode, "messages"), {
-                    sender: myName,
-                    text: text,
-                    createdAt: serverTimestamp()
-                });
-                input.value = '';
-            } catch (error) {
-                console.error("Gagal kirim pesan: ", error);
-                alert("Gagal mengirim pesan!");
-            }
-        };
-
-        function listenMessages() {
-            const q = query(collection(db, "rooms", roomCode, "messages"), orderBy("createdAt", "asc"));
-            
-            onSnapshot(q, (snapshot) => {
-                const container = document.getElementById('chat-container');
-                container.innerHTML = '';
-                
-                snapshot.forEach((doc) => {
-                    const msg = doc.data();
-                    const isMe = msg.sender === myName;
-                    
-                    const timeString = msg.createdAt ? new Date(msg.createdAt.seconds * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '...';
-
-                    const bubble = document.createElement('div');
-                    bubble.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'} mb-2`;
-                    
-                    bubble.innerHTML = `
-                        <span class="text-[10px] text-slate-400 px-1 mb-0.5">${msg.sender}</span>
-                        <div class="max-w-[75%] px-4 py-2.5 rounded-2xl text-sm ${isMe ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-br-none shadow-md shadow-pink-500/10' : 'bg-slate-900 border border-slate-800 text-slate-200 rounded-bl-none'}">
-                            <p class="break-words">${escapeHtml(msg.text)}</p>
-                            <span class="text-[9px] block text-right mt-1 opacity-70">${timeString}</span>
-                        </div>
-                    `;
-                    container.appendChild(bubble);
-                });
-                container.scrollTop = container.scrollHeight;
-            });
         }
 
-        function escapeHtml(text) {
-            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-            return text.replace(/[&<>"']/g, m => map[m]);
+        // Buka Surat + Ledakan Love
+        function openLetter(event) {
+            triggerLoveBurst(event);
+
+            const cover = document.getElementById('cover');
+            const letter = document.getElementById('letter');
+            
+            cover.classList.add('hide');
+            setTimeout(() => {
+                letter.classList.add('show');
+                // Ledakan susulan di tengah layar saat surat muncul
+                triggerLoveBurst({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
+            }, 350);
+        }
+
+        // Membuat hujan love melayang terus-menerus di background
+        const particlesContainer = document.getElementById('particles');
+        const bgItems = ['❤️', '💖', '💕', '✨', '💗'];
+
+        for (let i = 0; i < 35; i++) {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            item.innerText = bgItems[Math.floor(Math.random() * bgItems.length)];
+            item.style.fontSize = `${Math.random() * 18 + 12}px`;
+            item.style.left = `${Math.random() * 100}%`;
+            item.style.animationDuration = `${Math.random() * 7 + 6}s`;
+            item.style.animationDelay = `${Math.random() * 5}s`;
+            particlesContainer.appendChild(item);
         }
     </script>
+
 </body>
 </html>
